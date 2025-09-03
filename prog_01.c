@@ -13,8 +13,8 @@ int main(int argc, char *argv[])
 {
     struct stat st;
 
-    // program needs to have at least 2 args
-    if (argc < 2)
+    // program needs to have 2 args
+    if (argc != 2)
     {
         perror("args");
         return 0;
