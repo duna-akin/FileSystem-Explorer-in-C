@@ -22,7 +22,7 @@ int main(int argc, char *argv[])
 
     if (stat(argv[1], &st) == 0)
     {
-        printf("File name: %s\n", argv[1]); // why does this not work?
+        printf("File name: %s\n", argv[1]);
         printf("File size: %ld bytes\n", st.st_size);
         printf("Last modified: %s", ctime(&st.st_mtime));
     }
