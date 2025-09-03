@@ -1,0 +1,1 @@
+Seed file created with cat in smallest_subfolder10.
