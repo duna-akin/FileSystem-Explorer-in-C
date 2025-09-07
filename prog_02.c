@@ -1,3 +1,13 @@
+// prog_02.c
+// This program lists the files in a given directory.
+// By default, it prints only the file names.
+// If the -l flag is provided, it displays detailed information for each file,
+// including owner, group, size, and last modification time.
+//
+// Usage: ./prog_02 [-l] [directory_path]
+// Example (simple): ./prog_02
+// Example (long): ./prog_02 -l .
+
 #include <stdio.h>
 
 #include <dirent.h>
@@ -17,6 +27,12 @@
 // for getting group name
 #include <grp.h>
 
+// main function: entry point of the program.
+// Parses command-line arguments to determine the mode (long or simple) and the target directory.
+// It then reads the directory and prints its contents.
+// argc: The number of command-line arguments.
+// argv: An array of command-line argument strings.
+// returns 0 on success, 1 on error.
 // program that lists files in the given directory, if invoked with -l it also shows info about file
 int main(int argc, char *argv[])
 {

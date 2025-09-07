@@ -1,3 +1,13 @@
+// prog_03.c
+// This program recursively lists the contents of a directory tree.
+// If started with no arguments, it begins in the current working directory.
+// If a path is provided as a command-line argument, it starts from that path.
+// The output is indented to show the directory structure.
+//
+// Usage: ./prog_03 [directory_path]
+// Example: ./prog_03
+// Example: ./prog_03 /path/to/start
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -13,6 +23,8 @@
 #define PATH_MAX 4096 // fallback; typical linux max
 #endif
 
+// indent function: Prints a specified number of spaces for indentation.
+// depth: The level of indentation to print.
 // print indentation
 static void indent(int depth)
 {
@@ -23,6 +35,11 @@ static void indent(int depth)
     }
 }
 
+// join_path function: Safely concatenates a parent path and a child name.
+// out: The output buffer to store the resulting path.
+// parent: The parent directory path.
+// name: The name of the file or subdirectory.
+// returns 0 on success, -1 if the path would be truncated.
 // join parent + "/" + name into out
 // returns 0 on success, -1 on truncation
 static int join_path(char out[PATH_MAX], const char *parent, const char *name)
@@ -33,6 +50,9 @@ static int join_path(char out[PATH_MAX], const char *parent, const char *name)
     return 0;
 }
 
+// walk function: Recursively traverses a directory and prints its contents.
+// path: The path to the current file or directory.
+// depth: The current depth in the directory tree, used for indentation.
 // recursive walk
 static void walk(const char *path, int depth)
 {
@@ -90,6 +110,12 @@ static void walk(const char *path, int depth)
     }
 }
 
+// main function: entry point of the program.
+// Determines the starting path from command-line arguments or the current working directory,
+// then calls the walk function to begin the directory traversal.
+// argc: The number of command-line arguments.
+// argv: An array of command-line argument strings.
+// returns 0 on success, 1 on error.
 int main(int argc, char *argv[])
 {
     // decide start path

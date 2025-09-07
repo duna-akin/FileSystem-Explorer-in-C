@@ -1,3 +1,11 @@
+// prog_01.c
+// This program is a custom implementation of the 'stat' command-line utility.
+// It takes a single command-line argument, which is a path to a file or directory,
+// and prints out detailed metadata about that file system object.
+//
+// Usage: ./prog_01 <file_or_directory_path>
+// Example: ./prog_01 prog_01.c
+
 #include <stdio.h>
 #include <unistd.h>
 #include <sys/stat.h>
@@ -6,6 +14,10 @@
 // make sure to recompile after changes
 // e.g. gcc prog_01.c -o prog_01 && ./prog_01.c big_subfolder00/small_subfolder02/smallest_subfolder21/tiny_subfolder02/file00.txt
 
+// main function: entry point of the program.
+// argc: The number of command-line arguments.
+// argv: An array of command-line argument strings.
+// returns 0 on success, 1 on error.
 // argc is the number of arguments and argv holds the array of strings provided, argv[1] will be filepath
 // e.g. ./prog_01.c big_subfolder00/small_subfolder02/smallest_subfolder21/tiny_subfolder02/file00.txt
 int main(int argc, char *argv[])
