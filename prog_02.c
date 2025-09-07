@@ -21,8 +21,29 @@
 int main(int argc, char *argv[])
 {
 
-    // open current directory
-    DIR *dir = opendir(".");
+    // simple logic tree for checking different input conditions
+    int long_mode = 0;
+    char *dir_path = ".";
+
+    if (argc == 2)
+    {
+        if (strcmp(argv[1], "-l") == 0)
+        {
+            long_mode = 1;
+        }
+        else
+        {
+            dir_path = argv[1];
+        }
+    }
+    else if (argc == 3)
+    {
+        long_mode = 1;
+        dir_path = argv[2];
+    }
+
+    // open directory
+    DIR *dir = opendir(dir_path);
 
     // check if dir is null
     if (dir == NULL)
@@ -37,26 +58,31 @@ int main(int argc, char *argv[])
     // when you call readdir(), it gives you back a pointer to a struct dirent. also make sure it's not null
     while ((entry = readdir(dir)) != NULL)
     {
+
+        // initialize our stat
+        struct stat st;
+
+        char fullpath[512];
+        // use dir_path instead of "myfolder"
+        snprintf(fullpath, sizeof(fullpath), "%s/%s", dir_path, entry->d_name);
+
+        // now pass fullpath to stat
+        if (stat(fullpath, &st) != 0)
+        {
+            perror("stat");
+            continue;
+        }
+
         // print file name regardless
         printf("File name: %s\n", entry->d_name);
 
-        if ((argc == 2) && (strcmp(argv[1], "-l") == 0))
+        // FIX: use long_mode instead of checking argc/argv again
+        if (long_mode)
         {
-            // initialize our stat
-            struct stat st;
-
-            // make sure
-            if (stat(entry->d_name, &st) == 0)
-            {
-                printf("File owner: %s \n", getpwuid(st.st_uid)->pw_name);
-                printf("File group: %s \n", getgrgid(st.st_gid)->gr_name);
-                printf("File size: %ld bytes\n", st.st_size);
-                printf("Last modified: %s", ctime(&st.st_mtime));
-            }
-            else
-            {
-                perror("stat");
-            }
+            printf("File owner: %s \n", getpwuid(st.st_uid)->pw_name);
+            printf("File group: %s \n", getgrgid(st.st_gid)->gr_name);
+            printf("File size: %ld bytes\n", st.st_size);
+            printf("Last modified: %s", ctime(&st.st_mtime));
         }
     }
 
